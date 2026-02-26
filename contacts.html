@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Контакты</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="favicon.png" sizes="96x96"/>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+</head>
+<body>
+<script src="js/script.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Karakol Tour</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="tours.html">Туры</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Галерея</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
+                <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+
+<h1 class="text-center mb-4">Свяжитесь с нами</h1>
+
+<div class="row g-5">
+
+<div class="col-md-6">
+<h5>Наши контакты</h5>
+<p>📍 Каракол, Кыргызстан</p>
+<p>📞 +996 XXX XXX XXX</p>
+<p>📧 info@karakoltour.kg</p>
+<iframe 
+class="w-100 rounded mt-3"
+height="300"
+style="border:0"
+loading="lazy"
+allowfullscreen
+src="https://www.google.com/maps?q=Karakol%20Kyrgyzstan&output=embed">
+</iframe>
+</div>
+
+<div class="col-md-6">
+<form id="contactForm">
+<input type="text" name="from_name" class="form-control mb-3" placeholder="Ваше имя" required>
+<input type="email" name="from_email" class="form-control mb-3" placeholder="Email" required>
+<textarea name="message" class="form-control mb-3" rows="4" placeholder="Напишите ваше сообщение. Не забудьте указать ваш номер телефона" required></textarea>
+<button class="btn btn-warning w-100">Отправить</button>
+</form>
+
+<div id="status" class="mt-3"></div>
+
+</div>
+
+</div>
+</div>
+
+<footer class="text-center py-3">
+© 2026 Karakol Tour
+~Made by Vieldi~
+</footer>
+<script>
+//emailjs
+
+(function(){
+emailjs.init("8eFbSfaGFIJI7lHXS"); //PUBLIC_KEY
+})();
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+event.preventDefault();
+
+emailjs.sendForm(
+    "service_dgclp9u",  //SERVICE_ID
+    "template_fi9tje9", //TEMPLATE_ID
+    this
+)
+.then(function() {
+    document.getElementById("status").innerHTML =
+        "<div class='alert alert-success'>Сообщение отправлено!</div>";
+})
+.catch(function(error) {
+    document.getElementById("status").innerHTML =
+        "<div class='alert alert-danger'>Ошибка отправки</div>";
+});
+});
+</script>
+</body>
+</html>
