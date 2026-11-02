@@ -1,88 +1,727 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-bs-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <title>Туры в Каракол</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakol Tour — туры в Каракол</title>
+<meta name="description" content="Треккинг, озеро Ала-Куль, Жети-Огуз, конные маршруты и экскурсии по Караколу и Иссык-Кулю. Лицензированные гиды и честные цены.">
+<meta name="theme-color" content="#08121a">
+<meta property="og:title" content="Karakol Tour — туры в Каракол">
+<meta property="og:description" content="Горы, озёра и незабываемые приключения в Караколе и на Иссык-Куле.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png" sizes="96x96"/>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" type="image/png" href="favicon.png" sizes="96x96"/>
+<!-- Theme -->
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-bs-theme', t);
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+
+:root {
+  --accent: #19c3cf;       
+  --accent-soft: #7ee7ee;
+  --sun: #ffb547;          
+  --sun-hover: #ffc566;
+  --radius: 20px;
+  --font: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-font-family: var(--font);
+}
+[data-bs-theme="dark"] {
+  --bg: #08121a;
+  --bg-alt: #0b1822;
+  --card: #102230;
+  --line: rgba(255,255,255,.09);
+  --muted: #9db2c0;
+  --text: #eaf2f6;
+  --shadow: 0 18px 50px rgba(0,0,0,.35);
+}
+[data-bs-theme="light"] {
+  --bg: #f4f8fa;
+  --bg-alt: #eaf1f4;
+  --card: #ffffff;
+  --line: rgba(10,40,60,.10);
+  --muted: #566b79;
+  --text: #0d2230;
+  --shadow: 0 18px 50px rgba(10,40,60,.12);
+  --accent: #0aa3b0;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { overflow-x: clip; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color .3s ease, color .3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5 { letter-spacing: -.02em; font-weight: 800; }
+.text-muted-2 { color: var(--muted) !important; }
+a { color: var(--accent); }
+
+
+.btn { font-weight: 600; border-radius: 999px; padding: .7rem 1.4rem; }
+.btn-lg { padding: .9rem 1.9rem; }
+.btn-sun { background: var(--sun); color: #231600; border: 0; box-shadow: 0 8px 24px rgba(255,181,71,.28); }
+.btn-sun:hover, .btn-sun:focus { background: var(--sun-hover); color: #231600; transform: translateY(-1px); }
+.btn-glass { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(8px); }
+.btn-glass:hover { background: rgba(255,255,255,.22); color: #fff; }
+.btn-sun, .btn-glass { transition: transform .2s, background .2s; }
+
+.navbar { padding: .9rem 0; transition: background .3s, padding .3s, box-shadow .3s; }
+.navbar.scrolled, .navbar.menu-open {
+  background: rgba(8,18,26,.78);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  padding: .55rem 0;
+  box-shadow: 0 1px 0 rgba(255,255,255,.07);
+}
+.navbar-brand { font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: .6rem; }
+.brand-logo { width: 38px; height: 38px; background: var(--img-logo) center/contain no-repeat; }
+.navbar .nav-link { font-weight: 500; opacity: .85; padding: .5rem .9rem !important; border-radius: 999px; }
+.navbar .nav-link:hover { opacity: 1; }
+.navbar .nav-link.active { opacity: 1; color: var(--accent-soft); }
+.theme-btn { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border-radius: 50%;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff; }
+.theme-btn:hover { background: rgba(255,255,255,.2); }
+
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; color: #fff; text-align: center;
+  background:
+    linear-gradient(180deg, rgba(5,14,22,.62) 0%, rgba(5,14,22,.28) 38%, rgba(5,14,22,.55) 78%, var(--bg) 100%),
+    var(--img-k1) center 38% / cover no-repeat;
+  padding: 7rem 0 6rem;
+}
+.hero h1 { font-size: clamp(2.5rem, 7.4vw, 5.4rem); line-height: 1.02; font-weight: 800; text-shadow: 0 4px 30px rgba(0,0,0,.35); }
+.hero h1 em { font-style: normal; color: var(--accent-soft); }
+.hero .lead { font-size: clamp(1.05rem, 2.2vw, 1.4rem); max-width: 40rem; margin: 1.4rem auto 0; opacity: .94; }
+.eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.hero .eyebrow { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  padding: .45rem 1rem; border-radius: 999px; backdrop-filter: blur(8px); margin-bottom: 1.5rem; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; justify-content: center; margin-top: 3rem; font-size: .95rem; opacity: .92; }
+.hero-pills span { display: inline-flex; align-items: center; gap: .5rem; }
+.hero-pills i { color: var(--accent-soft); }
+.scroll-hint { position: absolute; bottom: 1.6rem; left: 50%; translate: -50% 0; color: #fff; opacity: .75; font-size: 1.5rem; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+.section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+.section-alt { background: var(--bg-alt); }
+.section-head { max-width: 40rem; margin: 0 auto clamp(2rem, 5vw, 3.5rem); text-align: center; }
+.section-head h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); margin: .6rem 0 .8rem; }
+.section-head p { color: var(--muted); font-size: 1.08rem; margin: 0; }
+
+.dest {
+  position: relative; display: flex; align-items: flex-end; height: 100%; min-height: 420px; padding: 1.6rem;
+  border-radius: var(--radius); overflow: hidden; color: #fff; isolation: isolate; box-shadow: var(--shadow);
+}
+.dest::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--bg-img) center / cover no-repeat; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.dest::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(4,12,18,.88) 100%); }
+.dest:hover::before { transform: scale(1.07); }
+.dest h3 { font-size: 1.5rem; margin-bottom: .35rem; }
+.dest p { margin: 0; opacity: .9; }
+.dest .tag { position: absolute; top: 1.2rem; left: 1.2rem; font-size: .78rem; font-weight: 600; background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); padding: .3rem .75rem; border-radius: 999px; }
+
+
+.filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 2.5rem; }
+.chip { background: transparent; border: 1px solid var(--line); color: var(--text); padding: .55rem 1.3rem; border-radius: 999px; font-weight: 600; transition: all .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #031316; }
+.tour-card {
+  height: 100%; display: flex; flex-direction: column; padding: 1.6rem; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.tour-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.tour-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: 1.1rem; }
+.level { font-size: .76rem; font-weight: 700; letter-spacing: .04em; padding: .32rem .75rem; border-radius: 999px; }
+.level.easy { background: rgba(46,204,113,.15); color: #2fbf71; }
+.level.hard { background: rgba(255,107,87,.15); color: #ff6b57; }
+.level.bonus { background: rgba(255,181,71,.17); color: #e79a1f; }
+.dur { color: var(--muted); font-size: .9rem; display: inline-flex; align-items: center; gap: .4rem; }
+.tour-card h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+.tour-card p { color: var(--muted); margin-bottom: 1.4rem; flex: 1; }
+.tour-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.1rem; }
+.price { line-height: 1.1; }
+.price b { font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; }
+.price span { font-weight: 600; color: var(--muted); }
+.price small { display: block; color: var(--muted); font-size: .8rem; margin-top: .25rem; }
+.btn-order { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); padding: .5rem 1.1rem; }
+.btn-order:hover { background: var(--accent); color: #031316; }
+
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.g-tile { position: relative; padding: 0; border: 0; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--card); cursor: zoom-in; }
+.g-img { position: absolute; inset: 0; background: center / cover no-repeat; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.g-tile:hover .g-img, .g-tile:focus-visible .g-img { transform: scale(1.08); }
+.g-tile::after { content: "\F62C"; font-family: bootstrap-icons; position: absolute; right: .8rem; bottom: .8rem; width: 38px; height: 38px;
+  display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; backdrop-filter: blur(6px); opacity: 0; transform: translateY(6px); transition: .25s; }
+.g-tile:hover::after, .g-tile:focus-visible::after { opacity: 1; transform: none; }
+@media (max-width: 767.98px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: .6rem; } }
+
+#lightbox .modal-content { background: transparent; border: 0; }
+#lbImg { margin: auto; width: min(100%, var(--maxw, 1000px), calc(78vh * var(--ar, 1.5))); aspect-ratio: var(--ar, 1.5);
+  background: center / cover no-repeat; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+#lbCap { text-align: center; color: #fff; margin-top: 1rem; opacity: .9; }
+.lb-btn { position: fixed; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; font-size: 1.2rem; z-index: 5; }
+.lb-btn:hover { background: rgba(255,255,255,.2); }
+.lb-prev { left: 1rem; } .lb-next { right: 1rem; }
+.lb-close { position: fixed; top: 1rem; right: 1rem; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; }
+.modal-backdrop.show { opacity: .88; }
+
+
+.about-photo { position: relative; aspect-ratio: 4 / 3.3; border-radius: var(--radius); background: var(--img-guide) center / cover no-repeat; box-shadow: var(--shadow); }
+.about-badge { position: absolute; right: .8rem; bottom: -1.2rem; background: var(--sun); color: #231600; padding: 1rem 1.4rem; border-radius: 18px;
+  font-weight: 800; line-height: 1.1; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+.about-badge b { display: block; font-size: 2rem; letter-spacing: -.03em; }
+.about-badge span { font-size: .85rem; font-weight: 600; }
+.feature { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; height: 100%; }
+.feature i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-size: 1.25rem;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.feature h3 { font-size: 1.02rem; margin: 0 0 .15rem; letter-spacing: -.01em; }
+.feature p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+
+.contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--text); text-decoration: none; }
+a.contact-item:hover { border-color: var(--accent); }
+.contact-item i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-size: 1.2rem; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.contact-item small { display: block; color: var(--muted); }
+.map-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.map-wrap iframe { display: block; width: 100%; height: 280px; border: 0; }
+.form-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: var(--shadow); }
+.form-control, .form-select { background-color: var(--bg); border-color: var(--line); color: var(--text); border-radius: 14px; }
+.form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--accent) 25%, transparent); background-color: var(--bg); color: var(--text); }
+.form-floating > label { color: var(--muted); max-width: 100%; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+
+footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); }
+footer .brand-logo { width: 28px; height: 28px; }
+
+
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .scroll-hint { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+</style>
 </head>
-<body>
-<script src="js/script.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="-45% 0px -50% 0px" tabindex="0">
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">Karakol Tour</a>
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="tours.html">Туры</a></li>
-                <li class="nav-item"><a class="nav-link" href="gallery.html">Галерея</a></li>
-                <li class="nav-item"><a class="nav-link" href="about.html">О нас</a></li>
-                <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
-            </ul>
-        </div>
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" href="#top"><span class="brand-logo" role="img" aria-label="Логотип"></span> Karakol Tour</a>
+    <div class="d-flex align-items-center gap-2 order-lg-last">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Сменить тему"><i class="bi bi-sun-fill"></i></button>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
     </div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto me-lg-3 mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#tours">Туры</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Галерея</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+      </ul>
+    </div>
+  </div>
 </nav>
 
-<header class="hero d-flex align-items-center text-center text-light">
-    <div class="container">
-        <h1 class="display-3 fw-bold">Открой для себя Каракол</h1>
-        <p class="lead">Горы, озёра и незабываемые приключения</p>
-        <a href="tours.html" class="btn btn-lg btn-warning mt-3">Смотреть туры</a>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Каракол · Иссык-Куль · Тянь-Шань</span>
+    <h1>Открой для себя <em>Каракол</em></h1>
+    <p class="lead">Горы, озёра и незабываемые приключения</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+      <a href="#tours" class="btn btn-lg btn-sun">Смотреть туры <i class="bi bi-arrow-right ms-1"></i></a>
+      <a href="#contacts" class="btn btn-lg btn-glass">Оставить заявку</a>
     </div>
+    <div class="hero-pills">
+      <span><i class="bi bi-patch-check-fill"></i> Лицензированные гиды</span>
+      <span><i class="bi bi-shield-check"></i> Безопасные маршруты</span>
+      <span><i class="bi bi-cash-coin"></i> Честные цены</span>
+    </div>
+  </div>
+  <a href="#destinations" class="scroll-hint" aria-label="Прокрутить вниз"><i class="bi bi-chevron-double-down"></i></a>
 </header>
 
-<section class="container py-5">
-    <h2 class="text-center mb-4">Популярные направления</h2>
-    <div class="row g-4">
+<main>
 
-        <div class="col-md-4">
-            <div class="card bg-dark text-light h-100">
-                <img src="img/Mountains.jpg" class="card-img-top">
-                <div class="card-body">
-                    <h5 class="card-title">Горы Каракола</h5>
-                    <p>Треккинг и альпинизм в горах Тянь-Шаня.</p>
-                </div>
-            </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card bg-dark text-light h-100">
-                <img src="img/Ala-Kul.jpg" class="card-img-top">
-                <div class="card-body">
-                    <h5 class="card-title">Озеро Ала-Куль</h5>
-                    <p>Бирюзовое горное озеро с невероятным видом.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card bg-dark text-light h-100">
-                <img src="img/Horse.jpg" class="card-img-top">
-                <div class="card-body">
-                    <h5 class="card-title">Конные туры</h5>
-                    <p>Погружение в культуру кочевников.</p>
-                </div>
-            </div>
-        </div>
-
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Куда поехать</span>
+      <h2>Популярные направления</h2>
+      <p>Три причины приехать в Каракол — выбирайте, что ближе вам.</p>
     </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal">
+        <article class="dest" style="--bg-img: var(--img-mountains)">
+          <span class="tag">Треккинг</span>
+          <div><h3>Горы Каракола</h3><p>Треккинг и альпинизм в горах Тянь-Шаня.</p></div>
+        </article>
+      </div>
+      <div class="col-md-4 reveal" style="--d:.1s">
+        <article class="dest" style="--bg-img: var(--img-alakul)">
+          <span class="tag">Озёра</span>
+          <div><h3>Озеро Ала-Куль</h3><p>Бирюзовое горное озеро с невероятным видом.</p></div>
+        </article>
+      </div>
+      <div class="col-md-4 reveal" style="--d:.2s">
+        <article class="dest" style="--bg-img: var(--img-horse)">
+          <span class="tag">Культура</span>
+          <div><h3>Конные туры</h3><p>Погружение в культуру кочевников.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
 </section>
 
-<footer class="bg-dark text-center text-light py-3">
-© 2026 Karakol Tour
-~Made by Vieldi~
+
+<section class="section section-alt" id="tours">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Программы</span>
+      <h2>Наши туры</h2>
+      <p>От короткой экскурсии до четырёхдневного похода к озеру.</p>
+    </div>
+
+    <div class="filter-bar reveal" role="group" aria-label="Фильтр туров">
+      <button class="chip active" type="button" data-filter="all">Все</button>
+      <button class="chip" type="button" data-filter="easy">Лёгкие</button>
+      <button class="chip" type="button" data-filter="hard">Сложные</button>
+    </div>
+
+    <div class="row g-4" id="tourList">
+
+      <div class="col-md-6 col-xl-4 tour-item reveal" data-level="easy">
+        <article class="tour-card" data-name="Треккинг 2 дня">
+          <div class="tour-top"><span class="level easy">Лёгкий</span><span class="dur"><i class="bi bi-clock"></i> 2 дня</span></div>
+          <h3>Треккинг</h3>
+          <p>Двухдневный поход по горам Тянь-Шаня: почувствовать горы без сложной подготовки.</p>
+          <div class="tour-foot">
+            <div class="price"><b>5 000</b> <span>сом</span></div>
+            <button class="btn btn-order" type="button">Заказать</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 tour-item reveal" data-level="hard" style="--d:.08s">
+        <article class="tour-card" data-name="Ала-Куль 4 дня">
+          <div class="tour-top"><span class="level hard">Сложный</span><span class="dur"><i class="bi bi-clock"></i> 4 дня</span></div>
+          <h3>Ала-Куль</h3>
+          <p>Классический маршрут к бирюзовому горному озеру. Для подготовленных туристов.</p>
+          <div class="tour-foot">
+            <div class="price"><b>12 000</b> <span>сом</span></div>
+            <button class="btn btn-order" type="button">Заказать</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 tour-item reveal" data-level="hard" style="--d:.16s">
+        <article class="tour-card" data-name="Жети-Огуз 2 дня">
+          <div class="tour-top"><span class="level hard">Сложный</span><span class="dur"><i class="bi bi-clock"></i> 2 дня</span></div>
+          <h3>Жети-Огуз</h3>
+          <p>Два дня среди красных скал Жети-Огуз и горных долин вокруг.</p>
+          <div class="tour-foot">
+            <div class="price"><b>4 700</b> <span>сом</span></div>
+            <button class="btn btn-order" type="button">Заказать</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 tour-item reveal" data-level="easy">
+        <article class="tour-card" data-name="Экскурсия по музею Пржевальского 1 день">
+          <div class="tour-top"><span class="level easy">Лёгкий</span><span class="dur"><i class="bi bi-clock"></i> 1 день</span></div>
+          <h3>Экскурсия по музею Пржевальского</h3>
+          <p>Познакомьтесь с историей Каракола и жизнью великого путешественника вместе с гидом.</p>
+          <div class="tour-foot">
+            <div class="price"><b>1 200</b> <span>сом</span></div>
+            <button class="btn btn-order" type="button">Заказать</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 tour-item reveal" data-level="easy" style="--d:.08s">
+        <article class="tour-card" data-name="Бонус: Ашлян-фу">
+          <div class="tour-top"><span class="level bonus">Бонус</span><span class="dur"><i class="bi bi-cup-hot"></i> Кухня</span></div>
+          <h3>Покушать Ашлян-фу</h3>
+          <p>Фирменное блюдо Каракола — холодная лапша в остром бульоне.</p>
+          <div class="tour-foot">
+            <div class="price"><b>200</b> <span>сом</span><small>за человека</small></div>
+            <button class="btn btn-order" type="button">Заказать</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-xl-4 tour-item reveal" data-level="easy" style="--d:.16s">
+        <article class="tour-card" data-name="Бонус: Ашлян-фу + кола 0,5 л">
+          <div class="tour-top"><span class="level bonus">Бонус</span><span class="dur"><i class="bi bi-cup-hot"></i> Кухня</span></div>
+          <h3>Ашлян-фу + кола 0,5 л</h3>
+          <p>То же фирменное блюдо и бутылка колы 0,5 л в придачу.</p>
+          <div class="tour-foot">
+            <div class="price"><b>350</b> <span>сом</span><small>за человека</small></div>
+            <button class="btn btn-order" type="button">Заказать</button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Фото</span>
+      <h2>Галерея</h2>
+      <p>Нажмите на фото, чтобы открыть его на весь экран.</p>
+    </div>
+    <div class="gallery reveal" id="galleryGrid">
+      <button class="g-tile" type="button" data-img="k1" data-w="900" data-h="600" data-cap="Подъёмник над долиной и снежные хребты"   aria-label="Открыть фото: подъёмник над долиной"><span class="g-img" style="background-image:var(--img-k1)"></span></button>
+      <button class="g-tile" type="button" data-img="k2" data-w="275" data-h="183" data-cap="Юрты и лошади на горном лугу"            aria-label="Открыть фото: юрты и лошади"><span class="g-img" style="background-image:var(--img-k2)"></span></button>
+      <button class="g-tile" type="button" data-img="k3" data-w="275" data-h="183" data-cap="Здание с колоннами в парке"              aria-label="Открыть фото: здание с колоннами в парке"><span class="g-img" style="background-image:var(--img-k3)"></span></button>
+      <button class="g-tile" type="button" data-img="mountains" data-w="600" data-h="400" data-cap="Заснеженные горы Тянь-Шаня"          aria-label="Открыть фото: заснеженные горы"><span class="g-img" style="background-image:var(--img-mountains)"></span></button>
+      <button class="g-tile" type="button" data-img="alakul" data-w="748" data-h="853" data-cap="Озеро Ала-Куль"                        aria-label="Открыть фото: озеро Ала-Куль"><span class="g-img" style="background-image:var(--img-alakul)"></span></button>
+      <button class="g-tile" type="button" data-img="horse" data-w="500" data-h="500" data-cap="Конный маршрут по лесной тропе"        aria-label="Открыть фото: конный маршрут"><span class="g-img" style="background-image:var(--img-horse)"></span></button>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6 reveal">
+        <div class="about-photo" role="img" aria-label="Наш гид в горах в снегопад">
+          <div class="about-badge"><b>5+</b><span>лет опыта</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal" style="--d:.1s">
+        <span class="eyebrow">О нас</span>
+        <h2 class="mt-2 mb-3" style="font-size:clamp(1.9rem,4.4vw,2.9rem)">О нашей компании</h2>
+        <p class="text-muted-2 fs-5 mb-4">
+          Мы создаём приключения в горах Каракола и по всему региону Иссык-Куля.
+          Наша миссия — показать красоту Кыргызстана современно, безопасно и комфортно.
+        </p>
+        <h3 class="h5 mb-3">Почему выбирают нас?</h3>
+        <div class="row g-3">
+          <div class="col-sm-6"><div class="feature"><i class="bi bi-award"></i><div><h3>Более 5 лет опыта</h3><p>Знаем горы и маршруты.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><i class="bi bi-person-badge"></i><div><h3>Лицензированные гиды</h3><p>Профессионалы своего дела.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><i class="bi bi-shield-check"></i><div><h3>Безопасные маршруты</h3><p>Продуманные и проверенные.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><i class="bi bi-cash-coin"></i><div><h3>Честные цены</h3><p>Без скрытых платежей.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="contacts">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Связь</span>
+      <h2>Свяжитесь с нами</h2>
+      <p>Оставьте заявку — мы ответим и подберём программу под вас.</p>
+    </div>
+
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5 reveal">
+        <div class="d-grid gap-3 mb-4">
+          <div class="contact-item"><i class="bi bi-geo-alt-fill"></i><div><small>Адрес</small>Каракол, Кыргызстан</div></div>
+          <div class="contact-item"><i class="bi bi-telephone-fill"></i><div><small>Телефон</small><span id="phoneText">+996 XXX XXX XXX</span></div></div>
+          <a class="contact-item" href="mailto:info@karakoltour.kg"><i class="bi bi-envelope-fill"></i><div><small>Почта</small>info@karakoltour.kg</div></a>
+        </div>
+        <div class="map-wrap">
+          <iframe title="Карта: Каракол" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Karakol%20Kyrgyzstan&output=embed"></iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-7 reveal" style="--d:.1s">
+        <form id="contactForm" class="form-card" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="fName" name="from_name" placeholder="Ваше имя" required minlength="2" autocomplete="name">
+                <label for="fName">Ваше имя</label>
+                <div class="invalid-feedback">Введите имя</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="tel" class="form-control" id="fPhone" name="phone" placeholder="Телефон" required autocomplete="tel">
+                <label for="fPhone">Телефон / WhatsApp</label>
+                <div class="invalid-feedback">Укажите номер телефона</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="email" class="form-control" id="fEmail" name="from_email" placeholder="Email" required autocomplete="email">
+                <label for="fEmail">Email</label>
+                <div class="invalid-feedback">Введите корректный email</div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select class="form-select" id="fTour" name="tour"></select>
+                <label for="fTour">Интересующий тур</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-floating">
+                <textarea class="form-control" id="fMsg" name="message" placeholder="Сообщение" style="height:140px" required minlength="3"></textarea>
+                <label for="fMsg">Сообщение (даты, сколько человек)</label>
+                <div class="invalid-feedback">Напишите пару слов</div>
+              </div>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Не заполняйте <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="col-12">
+              <button class="btn btn-sun btn-lg w-100" type="submit" id="sendBtn">
+                <span class="btn-text"><i class="bi bi-send-fill me-2"></i>Отправить заявку</span>
+                <span class="btn-load d-none"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Отправляем…</span>
+              </button>
+            </div>
+          </div>
+          <div id="status" class="mt-3" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center">
+    <div class="d-flex align-items-center gap-2"><span class="brand-logo" role="img" aria-label="Логотип"></span> <strong>Karakol Tour</strong></div>
+    <div>© 2026 Karakol Tour · ~Made by Vieldi~</div>
+  </div>
 </footer>
 
-<script src="js/script.js"></script>
+
+<div class="modal fade" id="lightbox" tabindex="-1" aria-label="Просмотр фото" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <button class="lb-close" type="button" data-bs-dismiss="modal" aria-label="Закрыть"><i class="bi bi-x-lg"></i></button>
+      <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Предыдущее фото"><i class="bi bi-chevron-left"></i></button>
+      <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Следующее фото"><i class="bi bi-chevron-right"></i></button>
+      <div id="lbImg" role="img"></div>
+      <div id="lbCap"></div>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+
+const CONFIG = {
+  // EmailJS: https://dashboard.emailjs.com  (Account → API keys / Email Services / Email Templates)
+  emailjs: {
+    publicKey:  '8eFbSfaGFIJI7lHXS',
+    serviceId:  'service_dgclp9u',
+    templateId: 'template_fi9tje9',
+  },
+  // Если телефон настоящий — он станет кликабельной ссылкой
+  phone: '+996 XXX XXX XXX',
+};
+
+
+(function () {
+  const html = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  const icon = btn.querySelector('i');
+  const paint = () => { icon.className = 'bi ' + (html.dataset.bsTheme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'); };
+  paint();
+  btn.addEventListener('click', () => {
+    const next = html.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+    html.dataset.bsTheme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    paint();
+  });
+})();
+
+
+(function () {
+  const nav = document.getElementById('mainNav');
+  const menu = document.getElementById('navMenu');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  menu.addEventListener('show.bs.collapse', () => nav.classList.add('menu-open'));
+  menu.addEventListener('hidden.bs.collapse', () => nav.classList.remove('menu-open'));
+  menu.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => {
+    if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+  }));
+})();
+
+
+(function () {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(el => io.observe(el));
+})();
+
+
+(function () {
+  const chips = document.querySelectorAll('.chip');
+  const items = document.querySelectorAll('.tour-item');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.toggle('active', c === chip));
+    const f = chip.dataset.filter;
+    items.forEach(it => it.classList.toggle('d-none', f !== 'all' && it.dataset.level !== f));
+  }));
+})();
+
+
+const tourSelect = document.getElementById('fTour');
+(function () {
+  tourSelect.add(new Option('Пока не знаю — подскажите', 'Не выбран'));
+  document.querySelectorAll('.tour-card').forEach(card => {
+    tourSelect.add(new Option(card.dataset.name, card.dataset.name));
+  });
+  document.querySelectorAll('.btn-order').forEach(btn => btn.addEventListener('click', () => {
+    tourSelect.value = btn.closest('.tour-card').dataset.name;
+    document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('fName').focus({ preventScroll: true }), 700);
+  }));
+
+
+  const digits = CONFIG.phone.replace(/\D/g, '');
+  const phoneEl = document.getElementById('phoneText');
+  if (/^\d{9,}$/.test(digits)) {
+    phoneEl.innerHTML = '<a class="text-reset text-decoration-none" href="tel:+' + digits + '">' + CONFIG.phone + '</a>';
+  } else { phoneEl.textContent = CONFIG.phone; }
+})();
+
+
+(function () {
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('status');
+  const btn = document.getElementById('sendBtn');
+  const phone = document.getElementById('fPhone');
+
+  const setLoading = (on) => {
+    btn.disabled = on;
+    btn.querySelector('.btn-text').classList.toggle('d-none', on);
+    btn.querySelector('.btn-load').classList.toggle('d-none', !on);
+  };
+  const show = (type, html) => { status.innerHTML = '<div class="alert alert-' + type + ' mb-0">' + html + '</div>'; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  phone.addEventListener('input', () => {
+    const ok = phone.value.replace(/\D/g, '').length >= 7 && /^[\d\s()+\-.]+$/.test(phone.value.trim());
+    phone.setCustomValidity(ok ? '' : 'bad');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements.website.value) return;           
+    phone.dispatchEvent(new Event('input'));
+    form.classList.add('was-validated');
+    if (!form.checkValidity()) return;
+
+    if (typeof emailjs === 'undefined') {
+      show('danger', 'Не загрузился сервис отправки. Проверьте интернет и обновите страницу или напишите нам на почту.');
+      return;
+    }
+
+    const f = form.elements;
+    const params = {
+      from_name:  f.from_name.value.trim(),
+      from_email: f.from_email.value.trim(),
+      reply_to:   f.from_email.value.trim(),
+      phone:      f.phone.value.trim(),
+      tour:       f.tour.value,
+      message:    'Тур: ' + f.tour.value + '\nТелефон: ' + f.phone.value.trim() + '\n\n' + f.message.value.trim(),
+    };
+
+    setLoading(true);
+    status.innerHTML = '';
+    try {
+      await emailjs.send(CONFIG.emailjs.serviceId, CONFIG.emailjs.templateId, params, CONFIG.emailjs.publicKey);
+      show('success', '<i class="bi bi-check-circle-fill me-2"></i>Спасибо! Заявка отправлена — мы свяжемся с вами в ближайшее время.');
+      form.reset();
+      form.classList.remove('was-validated');
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      const reason = err && (err.text || err.message) ? '<div class="small mt-1 opacity-75">Причина: ' + esc(err.text || err.message) + '</div>' : '';
+      show('danger', '<i class="bi bi-exclamation-triangle-fill me-2"></i>Не удалось отправить заявку. Попробуйте ещё раз или напишите нам на <a href="mailto:info@karakoltour.kg">info@karakoltour.kg</a>.' + reason);
+    } finally {
+      setLoading(false);
+    }
+  });
+})();
+
+
+(function () {
+  const tiles = [...document.querySelectorAll('.g-tile')];
+  const modalEl = document.getElementById('lightbox');
+  const modal = new bootstrap.Modal(modalEl);
+  const img = document.getElementById('lbImg');
+  const cap = document.getElementById('lbCap');
+  let cur = 0;
+
+  const render = () => {
+    const t = tiles[cur];
+    const w = +t.dataset.w, h = +t.dataset.h;
+    img.style.backgroundImage = 'var(--img-' + t.dataset.img + ')';
+    img.style.setProperty('--ar', (w / h).toFixed(4));
+    img.style.setProperty('--maxw', Math.round(w * 2.4) + 'px');   
+    img.setAttribute('aria-label', t.dataset.cap);
+    cap.textContent = t.dataset.cap + '  ·  ' + (cur + 1) + ' / ' + tiles.length;
+  };
+  const go = (d) => { cur = (cur + d + tiles.length) % tiles.length; render(); };
+
+  tiles.forEach((t, i) => t.addEventListener('click', () => { cur = i; render(); modal.show(); }));
+  document.getElementById('lbPrev').addEventListener('click', () => go(-1));
+  document.getElementById('lbNext').addEventListener('click', () => go(1));
+  modalEl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'ArrowRight') go(1);
+  });
+})();
+</script>
+
+<!-- Photos -->
+
+<style>
+:root{
+--img-k1: url("./img/K1.jpg");
+--img-k2: url("./img/K2.jfif");
+--img-k3: url("./img/K3.jfif");
+--img-mountains: url("./img/Mountains.jpg");
+--img-alakul: url("./img/Ala-kul.jpg");
+--img-horse: url("./img/Horse.jpg");
+--img-guide: url("./img/Guide.jpg");
+}
+</style>
 </body>
 </html>
