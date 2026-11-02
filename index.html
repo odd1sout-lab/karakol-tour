@@ -206,7 +206,10 @@ a.contact-item:hover { border-color: var(--accent); }
 .form-control, .form-select { background-color: var(--bg); border-color: var(--line); color: var(--text); border-radius: 14px; }
 .form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--accent) 25%, transparent); background-color: var(--bg); color: var(--text); }
 .form-floating > label { color: var(--muted); max-width: 100%; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.btn-wa { background: #25d366; color: #04230f; border: 0; box-shadow: 0 8px 24px rgba(37,211,102,.28); transition: transform .2s, background .2s; }
+.btn-wa:hover, .btn-wa:focus { background: #3be07a; color: #04230f; transform: translateY(-1px); }
+.btn-mail { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); transition: transform .2s, background .2s; }
+.btn-mail:hover, .btn-mail:focus { background: var(--accent); color: #031316; transform: translateY(-1px); }
 
 
 footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); }
@@ -279,19 +282,19 @@ footer .brand-logo { width: 28px; height: 28px; }
       <div class="col-md-4 reveal">
         <article class="dest" style="--bg-img: var(--img-mountains)">
           <span class="tag">Треккинг</span>
-          <div><h3>Горы Каракола</h3><p>Треккинг и альпинизм в горах Тянь-Шаня. Воздух такой же чистый, как и обещания сходить на шашлыки</p></div>
+          <div><h3>Горы Каракола</h3><p>Треккинг и альпинизм в горах Тянь-Шаня.</p></div>
         </article>
       </div>
       <div class="col-md-4 reveal" style="--d:.1s">
         <article class="dest" style="--bg-img: var(--img-alakul)">
           <span class="tag">Озёра</span>
-          <div><h3>Озеро Ала-Куль</h3><p>Бирюзовое горное озеро с невероятным видом, или вероятным. У всех своё мнение</p></div>
+          <div><h3>Озеро Ала-Куль</h3><p>Бирюзовое горное озеро с невероятным видом.</p></div>
         </article>
       </div>
       <div class="col-md-4 reveal" style="--d:.2s">
         <article class="dest" style="--bg-img: var(--img-horse)">
           <span class="tag">Культура</span>
-          <div><h3>Конные туры</h3><p>Погружение в культуру кочевников. Вспомните своих предков, или исследуйте других</p></div>
+          <div><h3>Конные туры</h3><p>Погружение в культуру кочевников.</p></div>
         </article>
       </div>
     </div>
@@ -304,7 +307,7 @@ footer .brand-logo { width: 28px; height: 28px; }
     <div class="section-head reveal">
       <span class="eyebrow">Программы</span>
       <h2>Наши туры</h2>
-      <p>От короткой экскурсии до четырёхдневного похода к озеру</p>
+      <p>От короткой экскурсии до четырёхдневного похода к озеру.</p>
     </div>
 
     <div class="filter-bar reveal" role="group" aria-label="Фильтр туров">
@@ -319,7 +322,7 @@ footer .brand-logo { width: 28px; height: 28px; }
         <article class="tour-card" data-name="Треккинг 2 дня">
           <div class="tour-top"><span class="level easy">Лёгкий</span><span class="dur"><i class="bi bi-clock"></i> 2 дня</span></div>
           <h3>Треккинг</h3>
-          <p>Двухдневный поход по горам Тянь-Шаня: почувствовать горы без особой подготовки. Как сходить на шоппинг, только без покупок</p>
+          <p>Двухдневный поход по горам Тянь-Шаня: почувствовать горы без сложной подготовки.</p>
           <div class="tour-foot">
             <div class="price"><b>5 000</b> <span>сом</span></div>
             <button class="btn btn-order" type="button">Заказать</button>
@@ -331,7 +334,7 @@ footer .brand-logo { width: 28px; height: 28px; }
         <article class="tour-card" data-name="Ала-Куль 4 дня">
           <div class="tour-top"><span class="level hard">Сложный</span><span class="dur"><i class="bi bi-clock"></i> 4 дня</span></div>
           <h3>Ала-Куль</h3>
-          <p>Классический маршрут к бирюзовому горному озеру. Для подготовленных туристов, которые готовы ковылять много</p>
+          <p>Классический маршрут к бирюзовому горному озеру. Для подготовленных туристов.</p>
           <div class="tour-foot">
             <div class="price"><b>12 000</b> <span>сом</span></div>
             <button class="btn btn-order" type="button">Заказать</button>
@@ -343,7 +346,7 @@ footer .brand-logo { width: 28px; height: 28px; }
         <article class="tour-card" data-name="Жети-Огуз 2 дня">
           <div class="tour-top"><span class="level hard">Сложный</span><span class="dur"><i class="bi bi-clock"></i> 2 дня</span></div>
           <h3>Жети-Огуз</h3>
-          <p>Два дня среди красных скал Жети-Огуз и горных долин вокруг. Будет трудно, что аж у психолога не забудете</p>
+          <p>Два дня среди красных скал Жети-Огуз и горных долин вокруг.</p>
           <div class="tour-foot">
             <div class="price"><b>4 700</b> <span>сом</span></div>
             <button class="btn btn-order" type="button">Заказать</button>
@@ -355,7 +358,7 @@ footer .brand-logo { width: 28px; height: 28px; }
         <article class="tour-card" data-name="Экскурсия по музею Пржевальского 1 день">
           <div class="tour-top"><span class="level easy">Лёгкий</span><span class="dur"><i class="bi bi-clock"></i> 1 день</span></div>
           <h3>Экскурсия по музею Пржевальского</h3>
-          <p>Познакомьтесь с историей Каракола и жизнью великого путешественника вместе с гидом. Будет интересно (гарантий нет)</p>
+          <p>Познакомьтесь с историей Каракола и жизнью великого путешественника вместе с гидом.</p>
           <div class="tour-foot">
             <div class="price"><b>1 200</b> <span>сом</span></div>
             <button class="btn btn-order" type="button">Заказать</button>
@@ -367,7 +370,7 @@ footer .brand-logo { width: 28px; height: 28px; }
         <article class="tour-card" data-name="Бонус: Ашлян-фу">
           <div class="tour-top"><span class="level bonus">Бонус</span><span class="dur"><i class="bi bi-cup-hot"></i> Кухня</span></div>
           <h3>Покушать Ашлян-фу</h3>
-          <p>Фирменное блюдо Каракола - холодная лапша в остром бульоне. То что надо летом</p>
+          <p>Фирменное блюдо Каракола — холодная лапша в остром бульоне.</p>
           <div class="tour-foot">
             <div class="price"><b>200</b> <span>сом</span><small>за человека</small></div>
             <button class="btn btn-order" type="button">Заказать</button>
@@ -378,10 +381,10 @@ footer .brand-logo { width: 28px; height: 28px; }
       <div class="col-md-6 col-xl-4 tour-item reveal" data-level="easy" style="--d:.16s">
         <article class="tour-card" data-name="Бонус: Ашлян-фу + кола 0,5 л">
           <div class="tour-top"><span class="level bonus">Бонус</span><span class="dur"><i class="bi bi-cup-hot"></i> Кухня</span></div>
-          <h3>Ашлян-фу + Кола 0,5 л</h3>
-          <p>То же фирменное блюдо и бутылка колы 0,5 л в придачу. Не обращайте внимания на высокую цену. Если хотите другую газировку, попросите у гидыча</p>
+          <h3>Ашлян-фу + кола 0,5 л</h3>
+          <p>То же фирменное блюдо и бутылка колы 0,5 л в придачу.</p>
           <div class="tour-foot">
-            <div class="price"><b>600</b> <span>сом</span><small>за человека</small></div>
+            <div class="price"><b>350</b> <span>сом</span><small>за человека</small></div>
             <button class="btn btn-order" type="button">Заказать</button>
           </div>
         </article>
@@ -396,7 +399,7 @@ footer .brand-logo { width: 28px; height: 28px; }
     <div class="section-head reveal">
       <span class="eyebrow">Фото</span>
       <h2>Галерея</h2>
-      <p>Нажмите на фото, чтобы открыть его на весь экран. Или смотрите вот так, как душа пожелает</p>
+      <p>Нажмите на фото, чтобы открыть его на весь экран.</p>
     </div>
     <div class="gallery reveal" id="galleryGrid">
       <button class="g-tile" type="button" data-img="k1" data-w="900" data-h="600" data-cap="Подъёмник над долиной и снежные хребты"   aria-label="Открыть фото: подъёмник над долиной"><span class="g-img" style="background-image:var(--img-k1)"></span></button>
@@ -422,8 +425,8 @@ footer .brand-logo { width: 28px; height: 28px; }
         <span class="eyebrow">О нас</span>
         <h2 class="mt-2 mb-3" style="font-size:clamp(1.9rem,4.4vw,2.9rem)">О нашей компании</h2>
         <p class="text-muted-2 fs-5 mb-4">
-          Мы создаём приключения в горах Каракола и по всему региону Иссык-Куля
-          Наша миссия - показать красоту Кыргызстана современно, безопасно и комфортно
+          Мы создаём приключения в горах Каракола и по всему региону Иссык-Куля.
+          Наша миссия — показать красоту Кыргызстана современно, безопасно и комфортно.
         </p>
         <h3 class="h5 mb-3">Почему выбирают нас?</h3>
         <div class="row g-3">
@@ -443,7 +446,7 @@ footer .brand-logo { width: 28px; height: 28px; }
     <div class="section-head reveal">
       <span class="eyebrow">Связь</span>
       <h2>Свяжитесь с нами</h2>
-      <p>Оставьте заявку — мы ответим и подберём программу под вас</p>
+      <p>Оставьте заявку — мы ответим и подберём программу под вас.</p>
     </div>
 
     <div class="row g-4 g-lg-5">
@@ -451,7 +454,8 @@ footer .brand-logo { width: 28px; height: 28px; }
         <div class="d-grid gap-3 mb-4">
           <div class="contact-item"><i class="bi bi-geo-alt-fill"></i><div><small>Адрес</small>Каракол, Кыргызстан</div></div>
           <div class="contact-item"><i class="bi bi-telephone-fill"></i><div><small>Телефон</small><span id="phoneText">+996 XXX XXX XXX</span></div></div>
-          <a class="contact-item" href="mailto:info@karakoltour.kg"><i class="bi bi-envelope-fill"></i><div><small>Почта</small>info@karakoltour.kg</div></a>
+          <a class="contact-item" id="emailLink" href="#"><i class="bi bi-envelope-fill"></i><div><small>Почта</small><span id="emailText"></span></div></a>
+          <a class="contact-item" id="waLink" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><div><small>WhatsApp</small>Написать в WhatsApp</div></a>
         </div>
         <div class="map-wrap">
           <iframe title="Карта: Каракол" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
@@ -471,19 +475,12 @@ footer .brand-logo { width: 28px; height: 28px; }
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="tel" class="form-control" id="fPhone" name="phone" placeholder="Телефон" required autocomplete="tel">
-                <label for="fPhone">Телефон / WhatsApp</label>
-                <div class="invalid-feedback">Укажите номер телефона</div>
+                <input type="tel" class="form-control" id="fPhone" name="phone" placeholder="Телефон" autocomplete="tel">
+                <label for="fPhone">Телефон (необязательно)</label>
+                <div class="invalid-feedback">Проверьте номер телефона</div>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="form-floating">
-                <input type="email" class="form-control" id="fEmail" name="from_email" placeholder="Email" autocomplete="email">
-                <label for="fEmail">Email</label>
-                <div class="invalid-feedback">Введите корректный email</div>
-              </div>
-            </div>
-            <div class="col-md-6">
+            <div class="col-12">
               <div class="form-floating">
                 <select class="form-select" id="fTour" name="tour"></select>
                 <label for="fTour">Интересующий тур</label>
@@ -496,12 +493,11 @@ footer .brand-logo { width: 28px; height: 28px; }
                 <div class="invalid-feedback">Напишите пару слов</div>
               </div>
             </div>
-            <div class="hp" aria-hidden="true"><label>Не заполняйте <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="col-12">
-              <button class="btn btn-sun btn-lg w-100" type="submit" id="sendBtn">
-                <span class="btn-text"><i class="bi bi-send-fill me-2"></i>Отправить заявку</span>
-                <span class="btn-load d-none"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Отправляем…</span>
-              </button>
+            <div class="col-12 col-md-6">
+              <button class="btn btn-wa btn-lg w-100" type="button" id="sendWa"><i class="bi bi-whatsapp me-2"></i>В WhatsApp</button>
+            </div>
+            <div class="col-12 col-md-6">
+              <button class="btn btn-mail btn-lg w-100" type="button" id="sendMail"><i class="bi bi-envelope-fill me-2"></i>На почту</button>
             </div>
           </div>
           <div id="status" class="mt-3" role="status" aria-live="polite"></div>
@@ -534,19 +530,11 @@ footer .brand-logo { width: 28px; height: 28px; }
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
 <script>
 
 const CONFIG = {
-  // EmailJS: https://dashboard.emailjs.com  (Account → API keys / Email Services / Email Templates)
-  emailjs: {
-    publicKey:  '8eFbSfaGFIJI7lHXS',
-    serviceId:  'service_dgclp9u',
-    templateId: 'template_fi9tje9',
-  },
-  // Если телефон настоящий — он станет кликабельной ссылкой
-  phone: '+996 558 065 411',
+  email: 'eldan.ybyshev@gmail.com',   
+  phone: '996558065411',          
 };
 
 
@@ -625,59 +613,50 @@ const tourSelect = document.getElementById('fTour');
 (function () {
   const form = document.getElementById('contactForm');
   const status = document.getElementById('status');
-  const btn = document.getElementById('sendBtn');
   const phone = document.getElementById('fPhone');
 
-  const setLoading = (on) => {
-    btn.disabled = on;
-    btn.querySelector('.btn-text').classList.toggle('d-none', on);
-    btn.querySelector('.btn-load').classList.toggle('d-none', !on);
-  };
-  const show = (type, html) => { status.innerHTML = '<div class="alert alert-' + type + ' mb-0">' + html + '</div>'; };
-  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('emailLink').href = 'mailto:' + CONFIG.email;
+  document.getElementById('emailText').textContent = CONFIG.email;
+  document.getElementById('waLink').href = 'https://wa.me/' + CONFIG.phone;
 
   phone.addEventListener('input', () => {
-    const ok = phone.value.replace(/\D/g, '').length >= 7 && /^[\d\s()+\-.]+$/.test(phone.value.trim());
+    const v = phone.value.trim();
+    const ok = !v || (v.replace(/\D/g, '').length >= 7 && /^[\d\s()+\-.]+$/.test(v));
     phone.setCustomValidity(ok ? '' : 'bad');
   });
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (form.elements.website.value) return;           
+  const note = (html) => { status.innerHTML = '<div class="alert alert-success mb-0">' + html + '</div>'; };
+  const isValid = () => {
     phone.dispatchEvent(new Event('input'));
     form.classList.add('was-validated');
-    if (!form.checkValidity()) return;
-
-    if (typeof emailjs === 'undefined') {
-      show('danger', 'Не загрузился сервис отправки. Проверьте интернет и обновите страницу или напишите нам на почту.');
-      return;
-    }
-
+    return form.checkValidity();
+  };
+  const buildText = () => {
     const f = form.elements;
-    const params = {
-      from_name:  f.from_name.value.trim(),
-      from_email: f.from_email.value.trim(),
-      reply_to:   f.from_email.value.trim(),
-      phone:      f.phone.value.trim(),
-      tour:       f.tour.value,
-      message:    'Тур: ' + f.tour.value + '\nТелефон: ' + f.phone.value.trim() + '\n\n' + f.message.value.trim(),
-    };
+    const lines = ['Здравствуйте! Меня зовут ' + f.from_name.value.trim() + '.', 'Интересует: ' + f.tour.value];
+    if (f.phone.value.trim()) lines.push('Телефон: ' + f.phone.value.trim());
+    lines.push('', f.message.value.trim());
+    return lines.join('\n');
+  };
 
-    setLoading(true);
-    status.innerHTML = '';
-    try {
-      await emailjs.send(CONFIG.emailjs.serviceId, CONFIG.emailjs.templateId, params, CONFIG.emailjs.publicKey);
-      show('success', '<i class="bi bi-check-circle-fill me-2"></i>Спасибо! Заявка отправлена — мы свяжемся с вами в ближайшее время.');
-      form.reset();
-      form.classList.remove('was-validated');
-    } catch (err) {
-      console.error('EmailJS error:', err);
-      const reason = err && (err.text || err.message) ? '<div class="small mt-1 opacity-75">Причина: ' + esc(err.text || err.message) + '</div>' : '';
-      show('danger', '<i class="bi bi-exclamation-triangle-fill me-2"></i>Не удалось отправить заявку. Попробуйте ещё раз или напишите нам на <a href="mailto:info@karakoltour.kg">info@karakoltour.kg</a>.' + reason);
-    } finally {
-      setLoading(false);
-    }
+  document.getElementById('sendWa').addEventListener('click', () => {
+    if (!isValid()) return;
+    const url = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(buildText());
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else window.location.href = url;  
+    note('<i class="bi bi-whatsapp me-2"></i>Открылся WhatsApp с готовым сообщением — осталось нажать «Отправить» в чате.');
   });
+
+  document.getElementById('sendMail').addEventListener('click', () => {
+    if (!isValid()) return;
+    const subject = 'Заявка с сайта: ' + form.elements.tour.value;
+    const a = document.createElement('a');
+    a.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildText());
+    document.body.appendChild(a); a.click(); a.remove(); 
+    note('<i class="bi bi-envelope-fill me-2"></i>Открылась ваша почта с готовым письмом — осталось нажать «Отправить». Если ничего не открылось, напишите нам на <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.');
+  });
+
+  form.addEventListener('submit', (e) => e.preventDefault()); 
 })();
 
 
@@ -718,7 +697,7 @@ const tourSelect = document.getElementById('fTour');
 --img-k2: url("./img/K2.jfif");
 --img-k3: url("./img/K3.jfif");
 --img-mountains: url("./img/Mountains.jpg");
---img-alakul: url("./img/Ala-kul.jpg");
+--img-alakul: url("./img/Ala-Kul.jpg");
 --img-horse: url("./img/Horse.jpg");
 --img-guide: url("./img/Guide.jpg");
 }
